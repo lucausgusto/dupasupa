@@ -1,0 +1,110 @@
+<h1>Meu perfil</h1>
+
+<section class="card avatar-card" aria-labelledby="avatar-titulo">
+  <h2 id="avatar-titulo">Foto de perfil</h2>
+
+  <div class="avatar-row">
+    @if (authService.currentProfile()?.foto_url) {
+      <img
+        class="avatar"
+        [ngSrc]="authService.currentProfile()!.foto_url!"
+        [alt]="'Foto de perfil de ' + authService.currentProfile()!.nome_completo"
+        width="96"
+        height="96"
+      />
+    } @else {
+      <div class="avatar avatar--vazio" aria-hidden="true">
+        {{ authService.currentProfile()?.nome_completo?.charAt(0) }}
+      </div>
+    }
+
+    <div class="avatar-row__acoes">
+      <label for="avatar" class="btn btn-ghost btn-sm">Escolher nova foto</label>
+      <input id="avatar" class="avatar-input" type="file" accept="image/*" (change)="onAvatarSelecionado($event)" />
+      @if (enviandoAvatar()) {
+        <p class="status-text" aria-live="polite">Enviando foto...</p>
+      }
+      @if (perfilService.erroAvatar()) {
+        <p class="error-text" role="alert">{{ perfilService.erroAvatar() }}</p>
+      }
+    </div>
+  </div>
+</section>
+
+<form class="card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <div class="field">
+    <label for="nomeCompleto">Nome completo</label>
+    <input
+      id="nomeCompleto"
+      type="text"
+      class="input"
+      formControlName="nomeCompleto"
+      [attr.aria-invalid]="form.controls.nomeCompleto.invalid && form.controls.nomeCompleto.touched"
+      aria-describedby="nomeCompleto-erro"
+    />
+    @if (form.controls.nomeCompleto.invalid && form.controls.nomeCompleto.touched) {
+      <p id="nomeCompleto-erro" class="error-text" role="alert">Informe seu nome completo.</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="biografia">Biografia</label>
+    <textarea id="biografia" class="input" formControlName="biografia"></textarea>
+  </div>
+
+  @if (ehTreinador) {
+    <div class="field">
+      <label for="especialidades">Especialidades (separadas por vírgula)</label>
+      <input id="especialidades" type="text" class="input" formControlName="especialidades" />
+    </div>
+
+    <div class="field">
+      <label for="precoSessao">Preço por sessão (R$)</label>
+      <input id="precoSessao" type="number" min="0" step="0.00" class="input" formControlName="precoSessao" />
+    </div>
+
+    <div class="field">
+      <label for="localizacao">Localização</label>
+      <input id="localizacao" type="text" class="input" formControlName="localizacao" />
+    </div>
+
+    <fieldset>
+      <legend>Modalidade</legend>
+      <div class="field-opcoes">
+        <label>
+          <input type="radio" formControlName="modalidade" value="online" name="modalidade" />
+          Online
+        </label>
+        <label>
+          <input type="radio" formControlName="modalidade" value="presencial" name="modalidade" />
+          Presencial
+        </label>
+        <label>
+          <input type="radio" formControlName="modalidade" value="ambos" name="modalidade" />
+          Ambos
+        </label>
+      </div>
+      @if (form.controls.modalidade.invalid && form.controls.modalidade.touched) {
+        <p class="error-text" role="alert">Escolha uma modalidade.</p>
+      }
+    </fieldset>
+  }
+
+  <button type="submit" class="btn btn-primary" [disabled]="salvando()">
+    {{ salvando() ? 'Salvando...' : 'Salvar perfil' }}
+  </button>
+
+  <p
+    class="status-text"
+    [class.status-text--sucesso]="sucesso()"
+    [class.status-text--erro]="perfilService.error()"
+    aria-live="polite"
+  >
+    @if (sucesso()) {
+      Perfil salvo com sucesso.
+    }
+    @if (perfilService.error()) {
+      {{ perfilService.error() }}
+    }
+  </p>
+</form>

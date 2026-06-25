@@ -1,0 +1,102 @@
+@if (carregando()) {
+  <p class="status-text">Carregando...</p>
+} @else if (treinador()) {
+  <div class="card perfil-header">
+    @if (treinador()!.foto_url) {
+      <img
+        class="avatar"
+        [ngSrc]="treinador()!.foto_url!"
+        [alt]="'Foto de perfil de ' + treinador()!.nome_completo"
+        width="128"
+        height="128"
+      />
+    } @else {
+      <div class="avatar avatar--vazio avatar--grande" aria-hidden="true">
+        {{ treinador()!.nome_completo.charAt(0) }}
+      </div>
+    }
+
+    <div class="perfil-header__info">
+      <h1>{{ treinador()!.nome_completo }}</h1>
+
+      @if (treinador()!.biografia) {
+        <p>{{ treinador()!.biografia }}</p>
+      }
+
+      @if (treinador()!.detalhes_treinador) {
+        <dl class="detalhes-lista">
+          @if (treinador()!.detalhes_treinador!.especialidades.length) {
+            <div class="detalhes-lista__item">
+              <dt>Especialidades</dt>
+              <dd class="treinador-card__chips">
+                @for (especialidade of treinador()!.detalhes_treinador!.especialidades; track especialidade) {
+                  <span class="chip">{{ especialidade }}</span>
+                }
+              </dd>
+            </div>
+          }
+          @if (treinador()!.detalhes_treinador!.localizacao) {
+            <div class="detalhes-lista__item">
+              <dt>Localização</dt>
+              <dd>{{ treinador()!.detalhes_treinador!.localizacao }}</dd>
+            </div>
+          }
+          @if (treinador()!.detalhes_treinador!.modalidade) {
+            <div class="detalhes-lista__item">
+              <dt>Modalidade</dt>
+              <dd>{{ treinador()!.detalhes_treinador!.modalidade }}</dd>
+            </div>
+          }
+          @if (treinador()!.detalhes_treinador!.preco_sessao) {
+            <div class="detalhes-lista__item">
+              <dt>Preço por sessão</dt>
+              <dd>R$ {{ treinador()!.detalhes_treinador!.preco_sessao }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+  </div>
+
+  @if (podeEnviarMensagem) {
+    <div class="card mensagem-card">
+      <h2>Enviar mensagem</h2>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field">
+          <label for="corpo">Mensagem</label>
+          <textarea
+            id="corpo"
+            class="input"
+            formControlName="corpo"
+            maxlength="1000"
+            [attr.aria-invalid]="form.controls.corpo.invalid && form.controls.corpo.touched"
+            aria-describedby="corpo-erro"
+          ></textarea>
+          @if (form.controls.corpo.invalid && form.controls.corpo.touched) {
+            <p id="corpo-erro" class="error-text" role="alert">Escreva uma mensagem de até 1000 caracteres.</p>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="enviando()">
+          {{ enviando() ? 'Enviando...' : 'Enviar mensagem' }}
+        </button>
+
+        <p
+          class="status-text"
+          [class.status-text--sucesso]="sucesso()"
+          [class.status-text--erro]="erro()"
+          aria-live="polite"
+        >
+          @if (sucesso()) {
+            Mensagem enviada com sucesso.
+          }
+          @if (erro()) {
+            {{ erro() }}
+          }
+        </p>
+      </form>
+    </div>
+  }
+} @else {
+  <p class="error-text" role="alert">Treinador não encontrado.</p>
+}

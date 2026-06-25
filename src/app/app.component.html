@@ -1,0 +1,28 @@
+<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+<header class="app-header">
+  <div class="app-header__inner container">
+    <a routerLink="/treinadores" class="brand">SupaBack</a>
+
+    <nav class="app-nav" aria-label="Navegação principal">
+      @if (authService.isAuthenticated()) {
+        <a routerLink="/treinadores" class="app-nav__link">Treinadores</a>
+        <a routerLink="/perfil" class="app-nav__link">Meu perfil</a>
+        @if (authService.currentProfile()?.papel === 'aluno') {
+          <a routerLink="/mensagens/enviadas" class="app-nav__link">Mensagens enviadas</a>
+        }
+        @if (authService.currentProfile()?.papel === 'treinador') {
+          <a routerLink="/mensagens/recebidas" class="app-nav__link">Mensagens recebidas</a>
+        }
+        <button type="button" class="btn btn-ghost btn-sm" (click)="sair()">Sair</button>
+      } @else {
+        <a routerLink="/auth/login" class="app-nav__link">Entrar</a>
+        <a routerLink="/auth/cadastro" class="btn btn-primary btn-sm">Criar conta</a>
+      }
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo-principal" class="container">
+  <router-outlet />
+</main>

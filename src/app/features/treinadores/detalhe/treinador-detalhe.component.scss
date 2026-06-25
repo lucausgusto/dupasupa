@@ -1,0 +1,50 @@
+.perfil-header {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.avatar--grande {
+  width: 128px;
+  height: 128px;
+  font-size: 2.5rem;
+}
+
+.avatar--vazio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.perfil-header__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.detalhes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+}
+
+.detalhes-lista__item dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.detalhes-lista__item dd {
+  margin: 0;
+}
+
+.treinador-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}

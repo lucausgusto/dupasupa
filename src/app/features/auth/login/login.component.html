@@ -1,0 +1,47 @@
+<div class="auth-page">
+  <div class="card auth-card">
+    <h1>Entrar</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          class="input"
+          formControlName="email"
+          [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
+          aria-describedby="email-erro"
+        />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <p id="email-erro" class="error-text" role="alert">Informe um email válido.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input
+          id="senha"
+          type="password"
+          class="input"
+          formControlName="senha"
+          [attr.aria-invalid]="form.controls.senha.invalid && form.controls.senha.touched"
+          aria-describedby="senha-erro"
+        />
+        @if (form.controls.senha.invalid && form.controls.senha.touched) {
+          <p id="senha-erro" class="error-text" role="alert">Informe sua senha.</p>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="enviando()">
+        {{ enviando() ? 'Entrando...' : 'Entrar' }}
+      </button>
+
+      <p class="status-text" [class.status-text--erro]="erro()" aria-live="polite">
+        @if (erro()) {
+          {{ erro() }}
+        }
+      </p>
+    </form>
+  </div>
+</div>
